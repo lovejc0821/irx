@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>irx.feok.uk · 可用性探测页</title>
+<meta name="description" content="irx.feok.uk 域名可用性探测页，托管于 GitHub Pages。">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0d12;--panel:#10151d;--line:#1e2733;--fg:#e6edf3;
+    --muted:#7d8b9c;--ok:#2fd48b;--accent:#5b9dff;
+  }
+  body{
+    min-height:100vh;background:
+      radial-gradient(900px 500px at 15% -10%,rgba(91,157,255,.16),transparent 60%),
+      radial-gradient(700px 460px at 95% 105%,rgba(47,212,139,.10),transparent 60%),
+      var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:28px 18px;
+  }
+  .wrap{width:100%;max-width:620px}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:18px;padding:30px 28px;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.9);
+    backdrop-filter:blur(6px);
+  }
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .dot{position:relative;width:11px;height:11px;border-radius:50%;background:var(--ok);flex:none}
+  .dot::after{
+    content:"";position:absolute;inset:-5px;border-radius:50%;
+    border:1px solid rgba(47,212,139,.55);animation:pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  .host{font-size:15px;letter-spacing:.4px;color:var(--muted)}
+  .host b{color:var(--fg);font-weight:600;letter-spacing:.2px}
+  h1{font-size:30px;line-height:1.25;font-weight:650;letter-spacing:-.4px;margin-bottom:10px}
+  h1 span{color:var(--ok)}
+  .sub{color:var(--muted);font-size:14px;line-height:1.7}
+  .rows{margin-top:24px;border-top:1px dashed var(--line)}
+  .row{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:13px 2px;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .row:last-child{border-bottom:0}
+  .k{color:var(--muted)}
+  .v{font-variant-numeric:tabular-nums;font-weight:550;letter-spacing:.2px}
+  .v.ok{color:var(--ok)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  .foot{margin-top:20px;font-size:12.5px;color:#5f6d7e;line-height:1.75}
+  .foot a{color:var(--accent);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="top">
+        <i class="dot" aria-hidden="true"></i>
+        <div class="host">探测目标 · <b>irx.feok.uk</b></div>
+      </div>
+
+      <h1>站点在线 <span>·</span> 一切正常</h1>
+      <p class="sub">本页为域名可用性巡检使用的轻量探测端点。页面无外部依赖、无追踪脚本，请求即返回 HTTP 200。</p>
+
+      <div class="rows">
+        <div class="row"><span class="k">服务状态</span><span class="v ok">正常 / OPERATIONAL</span></div>
+        <div class="row"><span class="k">HTTP 状态码</span><span class="v mono">200 OK</span></div>
+        <div class="row"><span class="k">托管</span><span class="v">GitHub Pages · 全球 CDN</span></div>
+        <div class="row"><span class="k">TLS 证书</span><span class="v">Let's Encrypt（平台自动续期）</span></div>
+        <div class="row"><span class="k">本机时间</span><span class="v mono" id="clock">--:--:--</span></div>
+        <div class="row"><span class="k">页面版本</span><span class="v mono">v1.0.0</span></div>
+      </div>
+
+      <p class="foot">
+        站点内容由静态文件提供，不依赖任何后端服务，因此可用性与上游服务器无关。<br>
+        需要新增域名健康页时，复制本页并绑定新的自定义域名即可。
+      </p>
+    </section>
+  </main>
+<script>
+  (function () {
+    var el = document.getElementById('clock');
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function tick() {
+      var d = new Date();
+      el.textContent = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+        ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
